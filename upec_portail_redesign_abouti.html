@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPEC - Portail Applications (Redesign Abouti)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* VARIABLES : Design System Enrichi */
+        :root {
+            --color-brand: #D22630;
+            --color-brand-light: #E63946;
+            --color-brand-dark: #A51A22;
+            
+            --color-bg: #F4F6F8; /* Légèrement plus contrasté pour détacher les cartes */
+            --color-surface: #FFFFFF;
+            --color-text-primary: #0F172A;
+            --color-text-secondary: #64748B;
+            --color-border: #E2E8F0;
+            --color-border-hover: rgba(210, 38, 48, 0.3);
+            
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.03), 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 12px 24px -8px rgba(210, 38, 48, 0.25); /* Ombre teintée rouge */
+            
+            --radius-md: 16px; /* Bordures légèrement plus douces */
+            --transition-smooth: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* RESET SYSTEM */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ANIMATIONS */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* NAVIGATION BAR : Vivante et Colorée */
+        .navbar {
+            /* Dégradé dynamique avec les couleurs institutionnelles */
+            background: linear-gradient(135deg, var(--color-brand-dark) 0%, var(--color-brand) 50%, var(--color-brand-light) 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+            
+            padding: 0 2rem;
+            height: 72px; /* Légèrement plus haut pour plus de respiration */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(210, 38, 48, 0.2);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: #FFFFFF;
+            letter-spacing: -0.01em;
+        }
+
+        /* Point d'accentuation blanc avec un léger halo */
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #FFFFFF;
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+        }
+
+        .navbar-user {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .navbar-user:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+        }
+
+        /* LAYOUT PRINCIPAL */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 56px 24px;
+            width: 100%;
+            flex: 1;
+        }
+
+        .header-section {
+            margin-bottom: 48px;
+            animation: fadeUp 0.6s ease-out forwards;
+        }
+
+        .header-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+            color: var(--color-text-primary);
+        }
+
+        .header-subtitle {
+            font-size: 1.05rem;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        /* GRILLE D'APPLICATIONS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        /* ANIMATION EN CASCADE DES CARTES */
+        .card { opacity: 0; animation: fadeUp 0.6s ease-out forwards; }
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.15s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+        .card:nth-child(4) { animation-delay: 0.25s; }
+        .card:nth-child(5) { animation-delay: 0.3s; }
+        .card:nth-child(6) { animation-delay: 0.35s; }
+        .card:nth-child(7) { animation-delay: 0.4s; }
+        .card:nth-child(8) { animation-delay: 0.45s; }
+
+        /* CARTES D'APPLICATION */
+        .card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Effet de lueur subtile en haut de la carte */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: var(--color-brand);
+            opacity: 0;
+            transition: var(--transition-smooth);
+            z-index: 2;
+        }
+
+        .card:hover, .card:focus-visible {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--color-border-hover);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        /* Conteneur d'icône */
+        .icon-wrapper {
+            width: 48px;
+            height: 48px;
+            background-color: var(--color-bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-secondary);
+            transition: var(--transition-smooth);
+            border: 1px solid var(--color-border);
+        }
+
+        .card:hover .icon-wrapper {
+            background-color: var(--color-brand);
+            color: #FFFFFF;
+            border-color: var(--color-brand);
+            transform: scale(1.05) rotate(-3deg);
+        }
+
+        /* Image profil (pour Mandela) */
+        .icon-wrapper.is-image {
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Nelson_Mandela_1994.jpg/400px-Nelson_Mandela_1994.jpg');
+            background-size: cover;
+            background-position: center;
+            border: none;
+        }
+        
+        .card:hover .icon-wrapper.is-image {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(210, 38, 48, 0.3);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            line-height: 1.4;
+            margin-bottom: 8px;
+            transition: var(--transition-smooth);
+        }
+        
+        .card:hover .card-title {
+            color: var(--color-brand);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        /* Flèche d'action animée */
+        .action-arrow {
+            color: var(--color-text-secondary);
+            opacity: 0;
+            transform: translateX(-15px) translateY(15px);
+            transition: var(--transition-smooth);
+            display: flex;
+            background: #FEF2F2;
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .card:hover .action-arrow {
+            opacity: 1;
+            transform: translateX(0) translateY(0);
+            color: var(--color-brand);
+            background: #FEF2F2;
+        }
+
+        /* FOOTER */
+        .footer {
+            border-top: 1px solid var(--color-border);
+            padding: 32px 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            background: var(--color-surface);
+            margin-top: auto;
+        }
+
+        @media (max-width: 640px) {
+            .grid { grid-template-columns: 1fr; }
+            .container { padding: 32px 16px; }
+            .header-title { font-size: 1.5rem; }
+            .navbar { padding: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-brand">
+            <span class="brand-dot"></span>
+            UPEC Espace Agent
+        </div>
+        <div class="navbar-user">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a16 16 0 0 1-8-8c0-4.4 3.6-8 8-8s8 3.6 8 8a16 16 0 0 1-8 8Z"></path><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path></svg>
+            Configuration
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="header-section">
+            <h1 class="header-title">Espace de travail</h1>
+            <p class="header-subtitle">Accédez à vos outils métiers et services administratifs. Cliquez sur une carte pour démarrer.</p>
+        </div>
+
+        <div class="grid">
+            
+            <a href="#" class="card">
+                <div class="card-header">
+                    <div class="icon-wrapper is-image"></div>
+                    <div class="action-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+                <h2 class="card-title">Espace Mandela</h2>
+                <p class="card-desc">Portail d'informations et services liés au personnel.</p>
+            </a>
+
+            <a href="#" class="card">
+                <div class="card-header">
+                    <div class="icon-wrapper">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.00005L10.2 11.65C11.2667 12.45 12.7333 12.45 13.8 11.65L20 7"></path><rect x="3" y="5" width="18" height="14" rx="2"></rect></svg>
+                    </div>
+                    <div class="action-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+                <h2 class="card-title">Suivi courrier</h2>
+                <p class="card-desc">Gestion et traçabilité de la correspondance.</p>
+            </a>
+
+            <a href="#" class="card">
+                <div class="card-header">
+                    <div class="icon-wrapper">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    </div>
+                    <div class="action-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+                <h2 class="card-title">Points de parcours</h2>
+                <p class="card-desc">Suivi de la carrière et des jalons professionnels.</p>
+            </a>
+
+            <a href="#" class="card">
+                <div class="card-header">
+                    <div class="icon-wrapper">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                    </div>
+                    <div class="action-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+                <h2 class="card-title">Demande de recrutement</h2>
+                <p class="card-desc">Formulaires et processus d'embauche.</p>
+            </a>
+
+            <a href="#" class="card">
+                <div class="card-header">
+                    <div class="icon-wrapper">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <div class="action-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+                <h2 class="card-title">Validation des recrutements</h2>
+                <p class="card-desc">Circuit d'approbation et signatures.</p>
+            </a>
+
+            <a href="#" class="card">
+                <div class="card-header">
+                    <div class="icon-wrapper">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M8 11h8"></path><path d="M12 7v8"></path></svg>
+                    </div>
+                    <div class="action-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+                <h2 class="card-title">Santé et Sécurité au Travail</h2>
+                <p class="card-desc">Prévention, ergonomie et déclarations.</p>
+            </a>
+
+            <a href="#" class="card">
+                <div class="card-header">
+                    <div class="icon-wrapper">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    </div>
+                    <div class="action-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+                <h2 class="card-title">Demande de véhicule</h2>
+                <p class="card-desc">Réservation de la flotte automobile.</p>
+            </a>
+
+            <a href="#" class="card">
+                <div class="card-header">
+                    <div class="icon-wrapper">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                    <div class="action-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+                <h2 class="card-title">Demande d'accès</h2>
+                <p class="card-desc">Droits informatiques et badges physiques.</p>
+            </a>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        DSI UPEC — Espace Portail Dématérialisé (2026)
+    </footer>
+
+</body>
+</html>
